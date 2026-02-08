@@ -1,70 +1,115 @@
-# Getting Started with Create React App
+# Recipe Finder 🍳
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, responsive React application for discovering and exploring recipes. Built as a portfolio project to learn React fundamentals and best practices.
 
-## Available Scripts
+## 🌟 Features
 
-In the project directory, you can run:
+- **Smart Search**: Real-time recipe search with debouncing to optimize API calls
+- **Advanced Filtering**: Filter recipes by cuisine, diet type, and cooking time
+- **Recipe Details**: View full recipe information including ingredients, instructions, and nutritional data
+- **Trending Recipes**: Discover popular recipes curated from the API
+- **Category Browse**: Quick access to recipes by category (Italian, Desserts, Vegan, BBQ)
+- **Responsive Design**: Fully mobile-friendly with hamburger menu navigation
+- **Interactive UI**: Smooth transitions, hover effects, and loading states
 
-### `npm start`
+## 🛠️ Technologies Used
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **React** (Hooks: useState, useEffect, useRef)
+- **Tailwind CSS** - Utility-first styling
+- **Spoonacular API** - Recipe data and information
+- **JavaScript (ES6+)**
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 📚 What I Learned
 
-### `npm test`
+This project was built as a learning exercise to master React fundamentals:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Component composition and reusability
+- State management and lifting state up
+- Side effects with useEffect
+- Debouncing user input
+- API integration and async operations
+- Conditional rendering
+- Props drilling and component communication
+- Responsive design with Tailwind CSS
+- Managing multiple filter states
+- Component refactoring for cleaner code
 
-### `npm run build`
+## 🚀 Getting Started
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Prerequisites
+- Node.js installed
+- Spoonacular API key (free tier: 150 requests/day)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Installation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Clone the repository
+```bash
+git clone https://github.com/K-Haroun/Recipe-Finder.git
+cd recipe-finder
+```
 
-### `npm run eject`
+2. Install dependencies
+```bash
+npm install
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+3. Get your API key
+- Sign up at [Spoonacular](https://spoonacular.com/food-api)
+- Copy your API key
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+4. Add your API key
+- Open `src/RecipeSearch.js`
+- Replace `YOUR_API_KEY` with your actual key
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+5. Run the app
+```bash
+npm start
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+The app will open at `http://localhost:3000`
 
-## Learn More
+## 📁 Project Structure
+```
+recipe-finder/
+├── public/
+│   └── images/          # Static images
+├── src/
+│   ├── App.js           # Main app component
+│   ├── RecipeSearch.js  # Search page with filters
+│   ├── RecipeDetail.js  # Recipe detail view
+│   ├── RecipeCard.js    # Recipe card component
+│   ├── RecipeShowcase.js # Trending recipe card
+│   ├── CategoryShowcase.js # Category card
+│   └── Spinner.js       # Loading spinner
+└── package.json
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 🎨 Key Features Breakdown
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Debounced Search
+Waits 500ms after user stops typing before making API calls to avoid excessive requests.
 
-### Code Splitting
+### Dynamic Filtering
+Combines multiple filters (cuisine, diet, cooking time, health score) into a single API request.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Component Architecture
+- Separated concerns: Search, Detail, and Card components
+- Lifted state for data persistence across views
+- Reusable components for trending and category sections
 
-### Analyzing the Bundle Size
+### Responsive Design
+- Mobile-first approach
+- Hamburger menu for mobile navigation
+- Collapsible filter section
+- Grid layouts that adapt to screen size
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
 
-### Making a Progressive Web App
+## 📝 Notes
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+This is a portfolio/learning project. The API key is rate-limited to 150 requests per day on the free tier. For production use, consider upgrading or implementing caching strategies.
 
-### Advanced Configuration
+## 🤝 Acknowledgments
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Recipe data provided by [Spoonacular API](https://spoonacular.com/)
+- Built while learning React with guidance and best practices
+- Styled with [Tailwind CSS](https://tailwindcss.com/)
